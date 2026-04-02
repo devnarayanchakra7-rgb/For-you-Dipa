@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomar jonno Babi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0608;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    padding: 1.5rem 1rem;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: var(--o); transform: scale(1); }
+  }
+
+  .petals {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 13px;
+    opacity: 0;
+    animation: fall var(--fd) linear var(--fd2) infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(360deg) translateX(var(--fx)); opacity: 0; }
+  }
+
+  .envelope-wrap {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .to-text {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #c9a0a0;
+    font-size: clamp(0.85rem, 3vw, 1.1rem);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+    text-align: center;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .envelope {
+    width: min(400px, 88vw);
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .env-body {
+    background: linear-gradient(160deg, #1e0f14 0%, #150b0e 100%);
+    border: 1px solid #4a2030;
+    border-radius: 4px;
+    padding: clamp(1.8rem, 6vw, 2.5rem) clamp(1.2rem, 5vw, 2rem) clamp(1.5rem, 5vw, 2rem);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    touch-action: manipulation;
+  }
+
+  .envelope:active .env-body {
+    border-color: #8a4060;
+  }
+
+  @media (hover: hover) {
+    .envelope:hover .env-body { border-color: #8a4060; }
+    .envelope:hover .env-hint { color: #a06070; }
+  }
+
+  .env-body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8a4060, transparent);
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle at 35% 35%, #c0405a, #7a1a2e);
+    border-radius: 50%;
+    border: 2px solid #1e0f14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    z-index: 2;
+    animation: heartbeat 2.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    15% { transform: translateX(-50%) scale(1.18); }
+    30% { transform: translateX(-50%) scale(1); }
+    45% { transform: translateX(-50%) scale(1.1); }
+    60% { transform: translateX(-50%) scale(1); }
+  }
+
+  .env-hint {
+    text-align: center;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+    color: #6a3545;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+
+  .env-name {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 300;
+    color: #e8c0c8;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+  }
+
+  .env-name em {
+    font-style: italic;
+    color: #f0d0d8;
+    display: block;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+
+  .env-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #4a2030, transparent);
+    margin: 1rem auto;
+  }
+
+  .env-sub {
+    text-align: center;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(0.8rem, 2.8vw, 0.9rem);
+    color: #5a2535;
+    letter-spacing: 0.1em;
+  }
+
+  .letter-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 2, 4, 0.92);
+    z-index: 100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  .letter-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .letter-paper {
+    background: #f7f0eb;
+    width: 100%;
+    max-width: 560px;
+    padding: clamp(2rem, 6vw, 3rem) clamp(1.4rem, 5vw, 2.5rem) clamp(2rem, 6vw, 3rem);
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    transform: translateY(40px) scale(0.97);
+    transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+    opacity: 0;
+    min-height: 100dvh;
+  }
+
+  .letter-overlay.open .letter-paper {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: clamp(1.4rem, 5vw, 2.5rem); right: clamp(1.4rem, 5vw, 2.5rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c8a0a8, transparent);
+  }
+
+  .letter-close {
+    position: absolute;
+    top: 0.8rem; right: 1rem;
+    background: none;
+    border: none;
+    color: #9a7070;
+    font-size: 1.4rem;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+    padding: 0.4rem 0.6rem;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .letter-close:active, .letter-close:hover { color: #5a2535; }
+
+  .letter-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 4vw, 1.3rem);
+    font-weight: 400;
+    color: #3a1520;
+    margin-bottom: 1.4rem;
+    font-style: italic;
+  }
+
+  .letter-body {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 3.5vw, 1.1rem);
+    line-height: 1.9;
+    color: #2a1018;
+  }
+
+  .letter-body .para {
+    margin-bottom: 1.3rem;
+    display: block;
+  }
+
+  .heart-deco {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #c05070;
+    letter-spacing: 0.4em;
+    margin: 1.4rem 0 1rem;
+  }
+
+  .letter-closing {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #5a2535;
+    font-size: clamp(0.95rem, 3.2vw, 1rem);
+    line-height: 1.8;
+  }
+
+  .letter-sig {
+    margin-top: 0.4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+    font-weight: 400;
+    color: #3a1520;
+  }
+
+  .date-tag {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(0.75rem, 2.5vw, 0.8rem);
+    color: #b09090;
+    text-align: right;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .corner-rose {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.5rem;
+    font-size: 1.1rem;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="petals" id="petals"></div>
+
+<div class="envelope-wrap">
+  <p class="to-text">a little surprise, just for you ✦</p>
+
+  <div class="envelope" onclick="openLetter()">
+    <div class="env-body">
+      <div class="wax-seal">♥</div>
+      <p class="env-hint">— tap to open —</p>
+      <p class="env-name">Tomar jonno <em>Babi</em></p>
+      <div class="env-divider"></div>
+      <p class="env-sub">with love, always</p>
+    </div>
+  </div>
+</div>
+
+<div class="letter-overlay" id="letterOverlay">
+  <div class="letter-paper" id="letterPaper">
+    <button class="letter-close" onclick="closeLetter()">✕</button>
+    <p class="date-tag">April 2026</p>
+    <p class="letter-greeting">Babi,</p>
+    <div class="letter-body">
+      <span class="para">Ei notun idea ta kokhon elo janina. Tobe mone holo bohudin toke kono surprise deoa hoyni! tai eta banalam, kemon laglo?!</span>
+      <span class="para">Janis babi, khub icche korche tor sathe chup kore kothao ekta bose thakte, na thakbe time er lagam, na thakbe kono bhoy. Bhoy jinista ajkal khub ee grash koreche amader — tai na. Se jai hok, ekhon jokhon eta likhchi tor jonno, amar sudhui bhalo jinis guloi mone porche.</span>
+      <span class="para">Sei j sei sondhe tar kotha, tor first message, amader prothom sei raat er conversation, prothom confession — kono sundor sei time gulo tai na. Mone pore sei prothom jokhon oi game ta khelechilam, make your choice!... tui ekhon bolbi j janar kichui to baki nei, shob ee to jene gechi — asolei ki tai?... amar to mone hoyna na...</span>
+      <span class="para">Aj ei time e ese, etodin por, ami abar toke jante chai re, notun kore, aro deeply. Hya, chai ami tor sob na bola kotha sunte.</span>
+      <span class="para">Acha ami jodi boli chol paliye jai kono ek ojanar deshe, jabi?... tor jonno khub sundor ekta jayga dekhechi, jekhane keu chinbe na keu janbe na... jabi?? Janis, sei jaygay pahar r nodi eksathe ache — jeno duto sompurno biporit jiniser milon.</span>
+      <span class="para">Lekhar khomota ta ekebarei gache — janis, onek ta feelings ami prokash ee korte parlam na. Tobuo ami jani tui thik ee bujhbi. Karon tui ee amar life e sei manus, jake kichu bojhate hoyni amk, sudhu chokh dekhe tui bujhe gechis. Toke pey greatful krishna er kache re. Ami sotti ee greatful.</span>
+      <span class="para">I'm really sorry for everything re, toke ojantein onek kosto diechi... kahli ektai request — please haat charisna...</span>
+    </div>
+    <div class="heart-deco">♥ · · · ♥ · · · ♥</div>
+    <p style="font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(1rem,3.5vw,1.15rem);color:#3a1520;text-align:center;font-style:italic;">I really love you, babi ❤</p>
+    <p style="font-family:'Crimson Pro',serif;font-weight:300;font-size:clamp(0.95rem,3.2vw,1.05rem);color:#5a3040;text-align:center;margin-top:0.3rem;font-style:italic;">I really love you ❤❤❤❤</p>
+    <div class="heart-deco" style="margin-top:1.5rem;margin-bottom:0.5rem;">· · ·</div>
+    <div class="letter-closing">
+      <p>Iti,</p>
+      <p>Sudhu tomar,</p>
+    </div>
+    <p class="letter-sig">Babi, Dev 🌹</p>
+    <div class="corner-rose">✦</div>
+  </div>
+</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*0.5};animation-delay:${Math.random()*4}s`;
+    starsEl.appendChild(s);
+  }
+
+  const petalsEl = document.getElementById('petals');
+  const petalChars = ['✿','✾','❀','❁','✽'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+    const hue = 340 + Math.random()*30;
+    p.style.cssText = `left:${Math.random()*100}%;color:hsl(${hue},60%,60%);--fd:${6+Math.random()*8}s;--fd2:${Math.random()*8}s;--fx:${(Math.random()-0.5)*80}px`;
+    petalsEl.appendChild(p);
+  }
+
+  function openLetter() {
+    const overlay = document.getElementById('letterOverlay');
+    overlay.classList.add('open');
+    overlay.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLetter() {
+    document.getElementById('letterOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>
